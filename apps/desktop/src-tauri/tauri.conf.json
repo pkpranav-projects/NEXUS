@@ -1,26 +1,25 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Nexus",
-  "version": "0.1.0",
-  "identifier": "dev.nexus.discovery",
+  "version": "0.3.0",
+  "identifier": "dev.pkpranav.nexus",
   "build": {
-    "beforeDevCommand": "",
-    "beforeBuildCommand": "",
-    "frontendDist": "../web/.next"
+    "frontendDist": "../ui"
   },
   "app": {
     "windows": [
       {
-        "title": "Nexus — Your Internet. Your Intelligence.",
+        "label": "main",
+        "title": "Nexus — Read the open web. Without the noise.",
         "width": 1360,
         "height": 880,
         "minWidth": 900,
-        "minHeight": 640,
-        "url": "http://localhost:3000"
+        "minHeight": 620,
+        "center": true
       }
     ],
     "security": {
-      "csp": "default-src 'self' http://localhost:3000 https:; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'"
+      "csp": "default-src 'self' http://localhost:* http://127.0.0.1:* https:; img-src 'self' data: https: http:; style-src 'self' 'unsafe-inline' https:; script-src 'self' 'unsafe-inline' https: http:; connect-src 'self' http://localhost:* http://127.0.0.1:* https:"
     }
   },
   "plugins": {
@@ -32,7 +31,20 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["msi", "nsis"],
-    "shortDescription": "Universal open-source discovery and knowledge platform"
+    "targets": ["nsis"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "publisher": "P K Pranav",
+    "shortDescription": "Open-source universal discovery & research workspace",
+    "longDescription": "Nexus gathers GitHub, Hacker News, arXiv, Hugging Face, OpenAlex, DEV.to, Lobsters, and RSS into one calm workspace — plus one-click saving from Firefox, Chrome, and Edge.",
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
   }
 }

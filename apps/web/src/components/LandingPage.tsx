@@ -23,6 +23,7 @@ import { formatSourceLabel } from "./types";
 
 const GITHUB_REPO_URL = "https://github.com/pkpranav-projects/NEXUS";
 const GITHUB_RELEASES_URL = "https://github.com/pkpranav-projects/NEXUS/releases";
+const WINDOWS_EXE_URL = "https://github.com/pkpranav-projects/NEXUS/releases/download/v0.3.0/Nexus_0.3.0_x64-setup.exe";
 
 interface PreviewItem {
   id: string;
@@ -412,7 +413,7 @@ export function LandingPage({ onOpenAuth }: LandingPageProps) {
           <a href="#top" className="flex items-center gap-2.5 no-underline text-inherit">
             <img src="/icon.svg" alt="" className="w-6 h-6 rounded-md" />
             <span className="font-semibold tracking-tight text-sm">Nexus</span>
-            <span className="hidden sm:inline font-mono text-[10px] opacity-60 tracking-widest uppercase">v0.2</span>
+            <span className="hidden sm:inline font-mono text-[10px] opacity-60 tracking-widest uppercase">v0.3</span>
           </a>
 
           <div className="hidden md:flex items-center gap-6 text-[13px]" style={{ color: "var(--nx-muted)" }}>
@@ -474,7 +475,7 @@ export function LandingPage({ onOpenAuth }: LandingPageProps) {
           <div className="grid lg:grid-cols-12 gap-10 items-end">
             <div className="lg:col-span-8 space-y-6 nx-enter">
               <p className="font-mono text-[11px] uppercase tracking-[0.2em]" style={{ color: "var(--nx-muted)" }}>
-                Made by P K PRANAV · Open Source · MIT · v0.2
+                Made by P K PRANAV · Open Source · MIT · v0.3
               </p>
 
               <h1 className="font-serif-display text-6xl sm:text-8xl leading-[0.94] tracking-tight">
@@ -866,19 +867,19 @@ export function LandingPage({ onOpenAuth }: LandingPageProps) {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 border-t pt-8" style={{ borderColor: "var(--nx-border)" }}>
             <div className="space-y-3 flex flex-col justify-between">
               <div className="space-y-1.5">
-                <div className="font-mono text-[11px]" style={{ color: "var(--nx-accent)" }}>01 · READY NOW</div>
+                <div className="font-mono text-[11px]" style={{ color: "var(--nx-accent)" }}>01 · NATIVE .EXE READY</div>
                 <h3 className="font-serif-display text-3xl">Windows</h3>
                 <p className="text-xs leading-relaxed" style={{ color: "var(--nx-muted)" }}>
-                  Install as a standalone desktop app via Edge/Chrome PWA, or grab the local-first launcher script. Native signed .exe (Tauri) coming next.
+                  Real Tauri v2 installer (~2 MB) with Desktop &amp; Start Menu shortcut, system tray, and deep links. Connects to local or hosted Nexus.
                 </p>
               </div>
               <div className="flex flex-col gap-2 pt-2">
-                <button type="button" onClick={() => onOpenAuth("register")} className="nx-btn nx-btn-primary text-xs justify-between">
-                  <span>Open &amp; Install PWA</span>
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </button>
+                <a href={WINDOWS_EXE_URL} target="_blank" rel="noopener noreferrer" className="nx-btn nx-btn-primary text-xs justify-between no-underline">
+                  <span>Download Nexus (.exe)</span>
+                  <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
                 <a href="/downloads/nexus-windows-launcher.cmd" download className="nx-btn text-xs justify-between no-underline">
-                  <span>Windows Launcher (.cmd)</span>
+                  <span>Server Launcher (.cmd)</span>
                   <Download className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
               </div>

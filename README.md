@@ -6,7 +6,7 @@
   <p>An open-source, AI-optional universal discovery, research insights, and personal knowledge workspace.</p>
 
   <p>
-    <a href="https://github.com/pkpranav-projects/NEXUS/releases"><img alt="Release" src="https://img.shields.io/badge/release-v0.2.0-164dd6?style=flat-square" /></a>
+    <a href="https://github.com/pkpranav-projects/NEXUS/releases"><img alt="Release" src="https://img.shields.io/badge/release-v0.3.0-164dd6?style=flat-square" /></a>
     <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-0f2d68?style=flat-square" /></a>
     <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.8-3178c6?style=flat-square&logo=typescript&logoColor=white" />
     <img alt="Next.js" src="https://img.shields.io/badge/Next.js-15-000000?style=flat-square&logo=nextdotjs&logoColor=white" />
@@ -45,11 +45,11 @@ Grab the latest pre-built packages directly from the [**GitHub Releases page**](
 
 | Target | Artifact | Status |
 | :--- | :--- | :--- |
+| **Windows Setup Installer (Tauri v2)** | `Nexus_0.3.0_x64-setup.exe` (~2 MB) | **Ready** — installs Desktop & Start Menu shortcut, system tray, `nexus://` deep links, native notifications |
 | **Firefox Extension (MV3)** | `nexus-extension-firefox.zip` | Ready (`about:debugging` → Load Temporary Add-on) |
 | **Chrome Extension (MV3)** | `nexus-extension-chrome.zip` | Ready (`chrome://extensions` → Load unpacked) |
 | **Edge Extension (MV3)** | `nexus-extension-edge.zip` | Ready (`edge://extensions` → Load unpacked) |
-| **Windows Local Launcher** | `nexus-windows-launcher.cmd` | Ready (plus installable Desktop PWA via Edge/Chrome) |
-| **Native Windows Installer** | Tauri v2 shell (`apps/desktop/src-tauri/`) | Scaffolded — signed `.exe`/`.msi` planned |
+| **Windows Server Launcher** | `nexus-windows-launcher.cmd` | Helper script to start a local Node.js server |
 | **Android** | PWA Web Share Target | Live today; native React Native/Expo `.apk` planned |
 
 ---
@@ -188,7 +188,7 @@ npm run build       # Production Next.js build
 | **Phase 4** | Android app (`PWA Share Target` live; native React Native/Expo APK next) | **~20%** |
 | **Phase 5** | Universal AI gateway (live) + MCP server/client & AI connector builder (next) | **~40%** |
 | **Phase 6** | Community registry, knowledge graph & hardware-aware recommendations | **~15%** |
-| **Phase 7** | Signed native Windows `.exe`/`.msi`, store listings & Playwright E2E | **~15%** |
+| **Phase 7** | Windows NSIS `.exe` installer (built — unsigned), store listings & Playwright E2E | **~45%** |
 
 ---
 
