@@ -24,6 +24,15 @@ if (!fs.existsSync(standaloneDir)) {
 
 fs.cpSync(standaloneDir, serverOut, { recursive: true });
 
+// Security hygiene: never ship local dev database, master keys, env files, or research clones
+for (const forbidden of ["data", "references", ".env", ".env.local", ".nexus_master_key"]) {
+  const target = path.join(serverOut, forbidden);
+  if (fs.existsSync(target)) {
+    fs.rmSync(target, { recursive: true, force: true });
+    console.log(`   Removed dev artifact from standalone bundle: ${forbidden}`);
+  }
+}
+
 // Ensure static assets & public dir are copied into the traced apps/web directory
 const targetWebDir = fs.existsSync(path.join(serverOut, "apps", "web"))
   ? path.join(serverOut, "apps", "web")
@@ -36,7 +45,11 @@ fs.cpSync(path.join(webDir, "public"), path.join(targetWebDir, "public"), {
   recursive: true,
 });
 
-// Remove any large .exe accidentally inside staged public/downloads
+// Remove any large .exe accidentally inside staged public/downloads and strip any web-level .env / data
+for (const forbidden of ["data", ".env", ".env.local", ".nexus_master_key"]) {
+  const target = path.join(targetWebDir, forbidden);
+  if (fs.existsSync(target)) fs.rmSync(target, { recursive: true, force: true });
+}
 const stagedDownloads = path.join(targetWebDir, "public", "downloads");
 if (fs.existsSync(stagedDownloads)) {
   for (const f of fs.readdirSync(stagedDownloads)) {
@@ -57,8 +70,20 @@ if (fs.existsSync(pgliteDistSrc)) {
   fs.cpSync(pgliteDistSrc, pgliteDistDst, { recursive: true });
 }
 
+// Final hygiene assertion: fail build if local DB or key leaked into staged server
+for (const forbidden of [
+  path.join(serverOut, "data"),
+  path.join(serverOut, ".nexus_master_key"),
+  path.join(serverOut, "references"),
+  path.join(targetWebDir, "data"),
+]) {
+  if (fs.existsSync(forbidden)) {
+    throw new Error(`Refusing to bundle forbidden dev artifact: ${forbidden}`);
+  }
+}
+
 console.log("3. Bundling node.exe runtime into Tauri resources...");
 const nodeBin = process.execPath;
 fs.copyFileSync(nodeBin, path.join(resourcesDir, "node.exe"));
 
-console.log(`Staged self-contained server & node.exe at ${resourcesDir}`);
+console.log(`Staged clean self-contained server & node.exe at ${resourcesDir}`);

@@ -1,7 +1,7 @@
 # Windows Desktop Guide
 
-## Option 1 — Self-Contained Windows Installer (`Nexus_0.4.0_x64-setup.exe`, Recommended)
-1. Download **`Nexus_0.4.0_x64-setup.exe`** (~42.7 MB) from [GitHub Releases](https://github.com/pkpranav-projects/NEXUS/releases/tag/v0.4.0) (built with Tauri v2 + WebView2).
+## Option 1 — Self-Contained Windows Installer (`Nexus_0.4.1_x64-setup.exe`, Recommended)
+1. Download **`Nexus_0.4.1_x64-setup.exe`** (~41.5 MB) from [GitHub Releases](https://github.com/pkpranav-projects/NEXUS/releases/tag/v0.4.1) (built with Tauri v2 + WebView2).
 2. Run the installer — it installs **Nexus** per-user with **no Node.js, terminal, or `git clone` required**:
    - Bundled Next.js standalone server + Node.js runtime + embedded PGlite (PostgreSQL WASM) database
    - Auto-starts hidden in the background when you open Nexus and stops cleanly on Quit
@@ -28,7 +28,7 @@ node apps/desktop/scripts/gen-icons.mjs
 node apps/desktop/scripts/stage-bundle.mjs
 npx @tauri-apps/cli@2 build --config apps/desktop/src-tauri/tauri.conf.json --bundles nsis
 ```
-Output: `apps/desktop/src-tauri/target/release/bundle/nsis/Nexus_0.4.0_x64-setup.exe`.
+Output: `apps/desktop/src-tauri/target/release/bundle/nsis/Nexus_0.4.1_x64-setup.exe`.
 
 If `C:` is low on disk space, redirect Rust and temp output to another drive before running `tauri build`:
 ```powershell

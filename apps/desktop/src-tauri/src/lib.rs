@@ -5,7 +5,7 @@
 use std::fs::File;
 use std::io::{Read, Write};
 use std::net::{TcpListener, TcpStream};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
 use std::sync::Mutex;
 use std::time::{Duration, Instant};
@@ -21,7 +21,20 @@ use tauri::{
 
 struct EmbeddedServer {
     child: Option<Child>,
-    port: u16,
+}
+
+/// Strips Windows extended-length verbatim path prefixes (`\\?\` / `\\?\UNC\`).
+/// Tauri's `resource_dir()` returns `\\?\C:\...` on Windows, which makes Node.js v24's
+/// `fs.realpathSync` crash with `EISDIR: illegal operation on a directory, lstat 'C:'`.
+fn strip_verbatim_prefix(path: &Path) -> PathBuf {
+    let s = path.to_string_lossy();
+    if let Some(rest) = s.strip_prefix(r"\\?\UNC\") {
+        PathBuf::from(format!(r"\\{rest}"))
+    } else if let Some(rest) = s.strip_prefix(r"\\?\") {
+        PathBuf::from(rest)
+    } else {
+        path.to_path_buf()
+    }
 }
 
 fn find_free_port(preferred: u16) -> u16 {
@@ -54,16 +67,17 @@ fn probe_nexus_health(port: u16) -> bool {
 }
 
 fn locate_bundle_paths(app: &tauri::AppHandle) -> Option<(PathBuf, PathBuf, PathBuf)> {
-    let res_dir = app.path().resource_dir().ok()?;
+    let raw_res_dir = app.path().resource_dir().ok()?;
+    let res_dir = strip_verbatim_prefix(&raw_res_dir);
     let candidates = [res_dir.join("resources"), res_dir];
     for base in candidates {
-        let node_bin = base.join("node.exe");
-        let server_dir = base.join("server");
-        let entry = server_dir.join("apps").join("web").join("server.js");
+        let node_bin = strip_verbatim_prefix(&base.join("node.exe"));
+        let server_dir = strip_verbatim_prefix(&base.join("server"));
+        let entry = strip_verbatim_prefix(&server_dir.join("apps").join("web").join("server.js"));
         if node_bin.exists() && entry.exists() {
             return Some((node_bin, server_dir, entry));
         }
-        let flat_entry = server_dir.join("server.js");
+        let flat_entry = strip_verbatim_prefix(&server_dir.join("server.js"));
         if node_bin.exists() && flat_entry.exists() {
             return Some((node_bin, server_dir, flat_entry));
         }
@@ -72,10 +86,12 @@ fn locate_bundle_paths(app: &tauri::AppHandle) -> Option<(PathBuf, PathBuf, Path
 }
 
 fn app_data_root(app: &tauri::AppHandle) -> PathBuf {
-    app.path()
+    let raw = app
+        .path()
         .app_data_dir()
         .unwrap_or_else(|_| PathBuf::from(".nexus-data"))
-        .join("data")
+        .join("data");
+    strip_verbatim_prefix(&raw)
 }
 
 fn spawn_embedded_server(app: &tauri::AppHandle) -> (Option<Child>, u16, Option<String>) {
@@ -100,8 +116,26 @@ fn spawn_embedded_server(app: &tauri::AppHandle) -> (Option<Child>, u16, Option<
 
     let data_dir = app_data_root(app);
     let _ = std::fs::create_dir_all(&data_dir);
+    let migrations_dir = strip_verbatim_prefix(&server_dir.join("database").join("migrations"));
     let log_path = data_dir.join("server.log");
-    let stdout_cfg = File::create(&log_path)
+
+    if let Ok(mut hdr) = File::create(&log_path) {
+        let _ = writeln!(
+            hdr,
+            "[nexus-desktop] starting node={} entry={} cwd={} port={} data_dir={} migrations_dir={}",
+            node_bin.display(),
+            entry_js.display(),
+            server_dir.display(),
+            port,
+            data_dir.display(),
+            migrations_dir.display(),
+        );
+    }
+
+    let stdout_cfg = File::options()
+        .append(true)
+        .create(true)
+        .open(&log_path)
         .map(Stdio::from)
         .unwrap_or_else(|_| Stdio::null());
     let stderr_cfg = File::options()
@@ -110,8 +144,6 @@ fn spawn_embedded_server(app: &tauri::AppHandle) -> (Option<Child>, u16, Option<
         .open(&log_path)
         .map(Stdio::from)
         .unwrap_or_else(|_| Stdio::null());
-
-    let migrations_dir = server_dir.join("database").join("migrations");
 
     let mut cmd = Command::new(&node_bin);
     cmd.arg(&entry_js)
@@ -173,7 +205,7 @@ fn navigate_when_ready(
                 }
                 return;
             }
-            // Detect early process exit so we don't spin for 35 seconds
+            // Detect early process exit so we don't spin for 60 seconds
             if let Some(state) = app.try_state::<Mutex<EmbeddedServer>>() {
                 if let Ok(mut guard) = state.lock() {
                     if let Some(child) = guard.child.as_mut() {
@@ -231,7 +263,7 @@ pub fn run() {
         .setup(|app| {
             let log_path = app_data_root(app.handle()).join("server.log");
             let (child, port, initial_error) = spawn_embedded_server(app.handle());
-            app.manage(Mutex::new(EmbeddedServer { child, port }));
+            app.manage(Mutex::new(EmbeddedServer { child }));
 
             let show_item = MenuItem::with_id(app, "show", "Open Nexus", true, None::<&str>)?;
             let quit_item = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?;
@@ -286,4 +318,26 @@ pub fn run() {
             stop_embedded_server(handle);
         }
     });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::strip_verbatim_prefix;
+    use std::path::Path;
+
+    #[test]
+    fn strips_windows_verbatim_prefixes() {
+        assert_eq!(
+            strip_verbatim_prefix(Path::new(r"\\?\C:\Users\P K PRANAV\AppData\Local\Nexus")),
+            Path::new(r"C:\Users\P K PRANAV\AppData\Local\Nexus")
+        );
+        assert_eq!(
+            strip_verbatim_prefix(Path::new(r"\\?\UNC\server\share\nexus")),
+            Path::new(r"\\server\share\nexus")
+        );
+        assert_eq!(
+            strip_verbatim_prefix(Path::new(r"C:\Users\Normal\Nexus")),
+            Path::new(r"C:\Users\Normal\Nexus")
+        );
+    }
 }

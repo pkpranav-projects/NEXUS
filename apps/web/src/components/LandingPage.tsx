@@ -23,7 +23,7 @@ import { formatSourceLabel } from "./types";
 
 const GITHUB_REPO_URL = "https://github.com/pkpranav-projects/NEXUS";
 const GITHUB_RELEASES_URL = "https://github.com/pkpranav-projects/NEXUS/releases";
-const WINDOWS_EXE_URL = "https://github.com/pkpranav-projects/NEXUS/releases/download/v0.4.0/Nexus_0.4.0_x64-setup.exe";
+const WINDOWS_EXE_URL = "https://github.com/pkpranav-projects/NEXUS/releases/download/v0.4.1/Nexus_0.4.1_x64-setup.exe";
 
 interface PreviewItem {
   id: string;
