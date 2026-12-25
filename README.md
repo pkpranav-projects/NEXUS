@@ -6,7 +6,7 @@
   <p>An open-source, AI-optional universal discovery, research insights, and personal knowledge workspace.</p>
 
   <p>
-    <a href="https://github.com/pkpranav-projects/NEXUS/releases"><img alt="Release" src="https://img.shields.io/badge/release-v0.3.0-164dd6?style=flat-square" /></a>
+    <a href="https://github.com/pkpranav-projects/NEXUS/releases"><img alt="Release" src="https://img.shields.io/badge/release-v0.4.0-164dd6?style=flat-square" /></a>
     <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-0f2d68?style=flat-square" /></a>
     <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.8-3178c6?style=flat-square&logo=typescript&logoColor=white" />
     <img alt="Next.js" src="https://img.shields.io/badge/Next.js-15-000000?style=flat-square&logo=nextdotjs&logoColor=white" />
@@ -45,7 +45,7 @@ Grab the latest pre-built packages directly from the [**GitHub Releases page**](
 
 | Target | Artifact | Status |
 | :--- | :--- | :--- |
-| **Windows Setup Installer (Tauri v2)** | `Nexus_0.3.0_x64-setup.exe` (~2 MB) | **Ready** — installs Desktop & Start Menu shortcut, system tray, `nexus://` deep links, native notifications |
+| **Windows App (Self-Contained Tauri v2)** | `Nexus_0.4.0_x64-setup.exe` | **Ready** — runs the full Nexus server & embedded PGlite DB **inside the app** (zero Node.js/terminal needed!) |
 | **Firefox Extension (MV3)** | `nexus-extension-firefox.zip` | Ready (`about:debugging` → Load Temporary Add-on) |
 | **Chrome Extension (MV3)** | `nexus-extension-chrome.zip` | Ready (`chrome://extensions` → Load unpacked) |
 | **Edge Extension (MV3)** | `nexus-extension-edge.zip` | Ready (`edge://extensions` → Load unpacked) |

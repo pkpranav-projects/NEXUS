@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="color-scheme" content="dark light" />
-  <title>Nexus Desktop</title>
+  <title>Nexus</title>
   <style>
     :root {
       --bg: #081326;
-      --surface: rgba(15, 32, 61, 0.78);
+      --surface: rgba(15, 32, 61, 0.72);
       --border: rgba(244, 235, 217, 0.16);
       --text: #f4ebd9;
       --muted: #a9bad9;
       --accent: #88b0ff;
-      --accent-ink: #07142b;
+      --danger: #f59a8c;
     }
     @media (prefers-color-scheme: light) {
       :root {
@@ -22,7 +22,7 @@
         --text: #121f3b;
         --muted: #4c5a74;
         --accent: #164dd6;
-        --accent-ink: #faf7f0;
+        --danger: #a43022;
       }
     }
     * { box-sizing: border-box; }
@@ -33,148 +33,155 @@
       place-items: center;
       padding: 24px;
       background:
-        radial-gradient(ellipse 70% 50% at 50% 10%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%),
+        radial-gradient(ellipse 65% 45% at 50% 35%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
         var(--bg);
       color: var(--text);
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
     }
-    .panel {
+    .wrap {
       width: 100%;
-      max-width: 520px;
-      padding: 36px;
-      border-radius: 20px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(18px);
-      box-shadow: 0 32px 80px -24px rgba(0, 0, 0, 0.45);
+      max-width: 460px;
+      text-align: center;
     }
-    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
-    .badge {
-      width: 40px; height: 40px; border-radius: 11px;
-      background: #0d1f3d; color: #f4ebd9;
-      display: grid; place-items: center; font-weight: 800; font-size: 20px;
-      border: 1px solid rgba(244, 235, 217, 0.25);
+    .mark {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 20px;
+      border-radius: 18px;
+      background: #0d1f3d;
+      color: #f4ebd9;
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      font-weight: 800;
+      border: 1px solid rgba(244, 235, 217, 0.24);
+      position: relative;
+      box-shadow: 0 20px 50px -16px rgba(0, 0, 0, 0.5);
+    }
+    .mark::after {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border-radius: 24px;
+      border: 1px solid var(--accent);
+      opacity: 0.45;
+      animation: pulse 1.8s ease-out infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(0.92); opacity: 0.65; }
+      100% { transform: scale(1.22); opacity: 0; }
     }
     h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.02em; font-weight: 600; }
-    p { margin: 0 0 18px; color: var(--muted); font-size: 14px; line-height: 1.5; }
-    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
-    input {
-      width: 100%; padding: 10px 12px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--bg); color: var(--text);
-      font: 13px ui-monospace, Consolas, monospace; margin-bottom: 12px;
-    }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; }
-    button, a.btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600;
-      border: 1px solid var(--border); cursor: pointer; text-decoration: none;
-      color: var(--text); background: transparent;
-    }
-    button.primary {
-      background: var(--text); color: var(--bg); border-color: transparent;
-    }
-    button.accent {
-      background: var(--accent); color: var(--accent-ink); border-color: transparent;
-    }
+    .sub { margin: 0 0 22px; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
     .status {
-      margin-top: 16px; font-size: 12px; color: var(--muted);
       font-family: ui-monospace, Consolas, monospace;
-      min-height: 18px;
+      font-size: 12px;
+      color: var(--muted);
+      min-height: 20px;
+      line-height: 1.5;
+      word-break: break-word;
     }
-    .hint {
-      margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border);
-      font-size: 12px; color: var(--muted); line-height: 1.5;
+    .status.error { color: var(--danger); }
+    details {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      text-align: left;
     }
-    code {
-      display: block; margin-top: 8px; padding: 10px 12px; border-radius: 9px;
-      background: var(--bg); border: 1px solid var(--border);
-      font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; color: var(--text);
-      user-select: all;
+    summary {
+      cursor: pointer;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      user-select: none;
+    }
+    .remote-box { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font: 13px ui-monospace, Consolas, monospace;
+    }
+    button {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--text);
+      color: var(--bg);
     }
     .credit {
-      margin-top: 16px; font-size: 11px; color: var(--muted); text-align: center;
+      margin-top: 28px;
+      font-size: 11px;
+      color: var(--muted);
     }
     .credit a { color: var(--accent); text-decoration: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .mark::after { animation: none; opacity: 0.25; }
+    }
   </style>
 </head>
 <body>
-  <main class="panel">
-    <div class="brand">
-      <div class="badge" aria-hidden="true">N</div>
-      <div>
-        <div style="font-weight:700;font-size:15px;">Nexus Desktop</div>
-        <div style="font-size:11px;color:var(--muted);font-family:ui-monospace,Consolas,monospace;">v0.3.0 · Windows Native Shell</div>
+  <main class="wrap">
+    <div class="mark" aria-hidden="true">N</div>
+    <h1>Starting Nexus</h1>
+    <p class="sub">Launching your built-in local workspace…</p>
+    <div id="status" class="status" role="status" aria-live="polite">Initializing embedded server &amp; database…</div>
+
+    <details>
+      <summary>Connect to a remote / self-hosted server instead</summary>
+      <div class="remote-box">
+        <input id="server-url" type="url" placeholder="https://your-nexus.vercel.app" />
+        <button type="button" id="connect-btn">Connect</button>
       </div>
-    </div>
-
-    <h1>Connect to your Nexus workspace</h1>
-    <p>Nexus connects directly to your local instance (<code>http://127.0.0.1:3000</code>) or any self-hosted / cloud Nexus server so your Desktop, Web, Extension, and Android data stay in sync.</p>
-
-    <label for="server-url">Nexus Server URL</label>
-    <input id="server-url" type="url" value="http://127.0.0.1:3000" placeholder="https://your-nexus.vercel.app" />
-
-    <div class="row">
-      <button type="button" id="connect-btn" class="primary">Connect &amp; Open</button>
-      <button type="button" id="retry-btn" class="accent">Retry Local</button>
-      <a class="btn" href="https://github.com/pkpranav-projects/NEXUS" target="_blank" rel="noopener noreferrer">GitHub</a>
-    </div>
-
-    <div id="status" class="status" role="status" aria-live="polite">Checking for local Nexus server at http://127.0.0.1:3000…</div>
-
-    <div class="hint">
-      <strong>Running locally on Windows?</strong> Start the Nexus server once in a terminal, then click <em>Retry Local</em>:
-      <code>git clone https://github.com/pkpranav-projects/NEXUS.git &amp;&amp; cd NEXUS &amp;&amp; npm install &amp;&amp; npm run dev</code>
-    </div>
+    </details>
 
     <div class="credit">Made by <a href="https://github.com/pkpranav-projects/NEXUS" target="_blank" rel="noopener noreferrer">P K PRANAV</a> · MIT Open Source</div>
   </main>
 
   <script>
-    const input = document.getElementById("server-url");
     const status = document.getElementById("status");
-    const saved = localStorage.getItem("nexus_desktop_server_url");
-    if (saved) input.value = saved;
+    const input = document.getElementById("server-url");
+    let stopped = false;
+    let tick = 0;
 
-    async function probe(rawUrl, autoRedirect) {
-      const base = (rawUrl || "http://127.0.0.1:3000").trim().replace(/\/+$/, "");
-      if (!/^https?:\/\//i.test(base)) {
-        status.textContent = "Please enter a valid http:// or https:// URL.";
+    window.__NEXUS_SET_STATUS__ = (msg, isError) => {
+      status.textContent = msg;
+      status.classList.toggle("error", Boolean(isError));
+      if (isError) stopped = true;
+    };
+
+    const messages = [
+      "Initializing embedded server & database…",
+      "Loading local PostgreSQL engine…",
+      "Preparing discovery workspace…",
+      "Almost ready…"
+    ];
+
+    const ticker = setInterval(() => {
+      if (stopped) {
+        clearInterval(ticker);
         return;
       }
-      status.textContent = "Connecting to " + base + "…";
-      try {
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 3000);
-        const res = await fetch(base + "/api/health", { signal: ctrl.signal, mode: "cors" });
-        clearTimeout(timer);
-        if (res.ok) {
-          localStorage.setItem("nexus_desktop_server_url", base);
-          status.textContent = "Connected! Opening Nexus…";
-          window.location.replace(base);
-          return;
-        }
-        status.textContent = "Server responded with HTTP " + res.status + ".";
-      } catch {
-        if (!autoRedirect) {
-          // If CORS blocked /api/health on a hosted instance, let the user navigate directly
-          status.textContent = "Could not verify /api/health. Opening " + base + "…";
-          localStorage.setItem("nexus_desktop_server_url", base);
-          window.location.replace(base);
-          return;
-        }
-        status.textContent = "No local server detected yet at " + base + ". Start it or enter your hosted URL above.";
+      tick = (tick + 1) % messages.length;
+      status.textContent = messages[tick];
+    }, 1400);
+
+    document.getElementById("connect-btn").addEventListener("click", () => {
+      const val = (input.value || "").trim().replace(/\/+$/, "");
+      if (!/^https?:\/\//i.test(val)) {
+        status.textContent = "Enter a valid http:// or https:// URL.";
+        status.classList.add("error");
+        return;
       }
-    }
-
-    document.getElementById("connect-btn").addEventListener("click", () => probe(input.value, false));
-    document.getElementById("retry-btn").addEventListener("click", () => {
-      input.value = "http://127.0.0.1:3000";
-      probe(input.value, false);
+      stopped = true;
+      window.location.replace(val);
     });
-    input.addEventListener("keydown", (e) => { if (e.key === "Enter") probe(input.value, false); });
-
-    // Automatically check on startup so users with a running server land straight inside Nexus!
-    probe(input.value, true);
   </script>
 </body>
 </html>

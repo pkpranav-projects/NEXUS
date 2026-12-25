@@ -13,6 +13,7 @@ build/
 *.tsbuildinfo
 apps/desktop/src-tauri/target/
 apps/desktop/src-tauri/gen/
+apps/desktop/src-tauri/resources/
 apps/web/public/downloads/*.exe
 
 # Local data & secrets

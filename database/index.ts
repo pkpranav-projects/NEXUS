@@ -21,6 +21,9 @@ function findMigrationSql(): string {
   const candidates = [
     path.resolve(process.cwd(), "database/migrations/0001_init.sql"),
     path.resolve(process.cwd(), "../../database/migrations/0001_init.sql"),
+    ...(process.env.NEXUS_MIGRATIONS_DIR
+      ? [path.resolve(process.env.NEXUS_MIGRATIONS_DIR, "0001_init.sql")]
+      : []),
   ];
   for (const p of candidates) {
     if (fs.existsSync(p)) {
@@ -31,7 +34,7 @@ function findMigrationSql(): string {
 }
 
 function defaultDataDir(): string {
-  if (process.env.NEXUS_DATA_DIR) return process.env.NEXUS_DATA_DIR;
+  if (process.env.NEXUS_DATA_DIR?.trim()) return path.join(path.resolve(process.env.NEXUS_DATA_DIR.trim()), "pglite");
   // Anchor to monorepo root if invoked from apps/web
   const cwd = process.cwd();
   if (cwd.endsWith(path.join("apps", "web"))) {

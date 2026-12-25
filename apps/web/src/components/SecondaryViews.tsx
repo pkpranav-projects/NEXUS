@@ -720,7 +720,7 @@ export function SettingsView({ onToast, onLogout }: { onToast: (msg: string) => 
       <section className="nx-card p-5 space-y-3">
         <h2 className="text-sm font-semibold">Download Windows App &amp; Extensions</h2>
         <div className="flex gap-2 flex-wrap">
-          <a href="https://github.com/pkpranav-projects/NEXUS/releases/download/v0.3.0/Nexus_0.3.0_x64-setup.exe" target="_blank" rel="noopener noreferrer" className="nx-btn nx-btn-primary text-xs no-underline"><Download className="w-3.5 h-3.5" aria-hidden="true" />Windows Setup (.exe)</a>
+          <a href="https://github.com/pkpranav-projects/NEXUS/releases/download/v0.4.0/Nexus_0.4.0_x64-setup.exe" target="_blank" rel="noopener noreferrer" className="nx-btn nx-btn-primary text-xs no-underline"><Download className="w-3.5 h-3.5" aria-hidden="true" />Windows Setup (.exe)</a>
           <a href="/downloads/nexus-extension-firefox.zip" download className="nx-btn text-xs no-underline"><Download className="w-3.5 h-3.5" aria-hidden="true" />Firefox (.zip)</a>
           <a href="/downloads/nexus-extension-chrome.zip" download className="nx-btn text-xs no-underline"><Download className="w-3.5 h-3.5" aria-hidden="true" />Chrome (.zip)</a>
           <a href="/downloads/nexus-extension-edge.zip" download className="nx-btn text-xs no-underline"><Download className="w-3.5 h-3.5" aria-hidden="true" />Edge (.zip)</a>

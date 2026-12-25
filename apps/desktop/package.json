@@ -1,11 +1,12 @@
 {
   "name": "@nexus/desktop",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "scripts": {
     "icons": "node scripts/gen-icons.mjs",
-    "build": "node scripts/gen-icons.mjs && tauri build",
+    "stage": "node scripts/stage-bundle.mjs",
+    "build": "node scripts/gen-icons.mjs && node scripts/stage-bundle.mjs && tauri build --bundles nsis",
     "dev": "node scripts/gen-icons.mjs && tauri dev"
   },
   "devDependencies": {

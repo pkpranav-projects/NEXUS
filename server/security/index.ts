@@ -5,6 +5,11 @@ import path from "node:path";
 const SESSION_COOKIE_NAME = "nexus_session";
 
 function getKeyDir(): string {
+  if (process.env.NEXUS_DATA_DIR?.trim()) {
+    const dir = path.resolve(process.env.NEXUS_DATA_DIR.trim());
+    fs.mkdirSync(dir, { recursive: true });
+    return dir;
+  }
   const cwd = process.cwd();
   const base = cwd.endsWith(path.join("apps", "web")) ? path.resolve(cwd, "../../data") : path.resolve(cwd, "data");
   fs.mkdirSync(base, { recursive: true });
