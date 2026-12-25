@@ -1,0 +1,38 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Nexus",
+  "version": "0.1.0",
+  "identifier": "dev.nexus.discovery",
+  "build": {
+    "beforeDevCommand": "",
+    "beforeBuildCommand": "",
+    "frontendDist": "../web/.next"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Nexus — Your Internet. Your Intelligence.",
+        "width": 1360,
+        "height": 880,
+        "minWidth": 900,
+        "minHeight": 640,
+        "url": "http://localhost:3000"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' http://localhost:3000 https:; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'"
+    }
+  },
+  "plugins": {
+    "deep-link": {
+      "desktop": {
+        "schemes": ["nexus"]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["msi", "nsis"],
+    "shortDescription": "Universal open-source discovery and knowledge platform"
+  }
+}

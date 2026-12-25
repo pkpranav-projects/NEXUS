@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Build artifacts
+.next/
+out/
+dist/
+build/
+.wxt/
+.output/
+*.tsbuildinfo
+
+# Local data & secrets
+data/
+*.db
+*.sqlite
+.env
+.env.local
+.env*.local
+!.env.example
+
+# Reference clones (shallow-cloned for Phase 0 research; not part of Nexus source)
+references/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Test & coverage
+coverage/
+test-results/
+playwright-report/

@@ -1,0 +1,21 @@
+name: Scheduled Feed Sync
+
+on:
+  schedule:
+    # Runs every 6 hours on GitHub Actions free tier (adjust as needed)
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    if: ${{ secrets.NEXUS_URL != '' && secrets.NEXUS_CRON_SECRET != '' }}
+    steps:
+      - name: Trigger Nexus cron sync
+        env:
+          NEXUS_URL: ${{ secrets.NEXUS_URL }}
+          CRON_SECRET: ${{ secrets.NEXUS_CRON_SECRET }}
+        run: |
+          curl --fail-with-body -sS -X POST "${NEXUS_URL%/}/api/cron/sync" \
+            -H "Authorization: Bearer ${CRON_SECRET}" \
+            -H "Content-Type: application/json"

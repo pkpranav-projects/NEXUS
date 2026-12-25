@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Save to Nexus</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="hdr">
+    <div class="brand">
+      <span class="logo">N</span>
+      <strong>Nexus</strong>
+    </div>
+    <div class="hdr-actions">
+      <button type="button" id="toggle-settings" class="btn-ghost" aria-label="Settings">Settings</button>
+      <button type="button" id="open-nexus" class="btn-ghost">Open App</button>
+    </div>
+  </header>
+
+  <main id="capture-view">
+    <div class="field">
+      <label for="url">URL</label>
+      <input id="url" type="url" required />
+    </div>
+    <div class="field">
+      <label for="title">Title</label>
+      <input id="title" type="text" />
+    </div>
+    <div class="field">
+      <label for="collection">Collection</label>
+      <select id="collection">
+        <option value="">None</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="tags">Tags (comma-separated)</label>
+      <input id="tags" type="text" placeholder="reading, research, reddit" />
+    </div>
+    <div class="field">
+      <label for="note">Note</label>
+      <textarea id="note" rows="2" placeholder="Why save this?"></textarea>
+    </div>
+    <button type="button" id="save-btn" class="btn-primary">Save to Nexus</button>
+    <p id="status" role="status" aria-live="polite" class="status"></p>
+    <p id="queue-info" class="meta"></p>
+  </main>
+
+  <section id="settings-view" hidden>
+    <div class="field">
+      <label for="server-url">Nexus Server URL</label>
+      <input id="server-url" type="url" placeholder="http://localhost:3000" />
+    </div>
+    <div class="field">
+      <label for="api-token">API Token (from Settings → Tokens)</label>
+      <input id="api-token" type="password" placeholder="nx_..." autocomplete="off" />
+    </div>
+    <button type="button" id="save-settings" class="btn-primary">Save Connection</button>
+    <button type="button" id="flush-btn" class="btn-secondary">Retry Offline Queue</button>
+    <p id="settings-status" class="status"></p>
+  </section>
+
+  <script src="popup.js" type="module"></script>
+</body>
+</html>

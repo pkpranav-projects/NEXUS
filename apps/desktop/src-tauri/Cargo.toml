@@ -1,0 +1,15 @@
+[package]
+name = "nexus-desktop"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Lightweight Windows Tauri v2 shell for the Nexus web application"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-deep-link = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-single-instance = "2"

@@ -1,0 +1,43 @@
+{
+  "name": "nexus-monorepo",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "author": "P K Pranav",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pkpranav-projects/NEXUS.git"
+  },
+  "homepage": "https://github.com/pkpranav-projects/NEXUS",
+  "description": "Nexus — Open, AI-optional, universal discovery, research, and personal knowledge platform",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "apps/web",
+    "apps/extension"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm --workspace=@nexus/web run dev",
+    "build": "npm --workspace=@nexus/web run build",
+    "build:ext": "npm --workspace=@nexus/extension run build",
+    "build:ext:firefox": "npm --workspace=@nexus/extension run build:firefox",
+    "build:ext:chrome": "npm --workspace=@nexus/extension run build:chrome",
+    "typecheck": "tsc --noEmit -p packages/shared-types/tsconfig.json && tsc --noEmit -p packages/ranking-engine/tsconfig.json && tsc --noEmit -p packages/connector-sdk/tsconfig.json && tsc --noEmit -p packages/ai-gateway/tsconfig.json && tsc --noEmit -p packages/api-client/tsconfig.json && npm --workspace=@nexus/web run typecheck",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "test:db": "node --experimental-strip-types --test tests/db-isolation.test.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.3.16",
+    "drizzle-orm": "^0.44.5",
+    "fast-xml-parser": "^5.2.5",
+    "postgres": "^3.4.7",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
+  }
+}
